@@ -1,14 +1,14 @@
-# acky
+# arcky
 
 下一代 ADE（agent 开发环境）的桌面客户端。
 
-人不用再进一个个 agent 会话里推进任务。每个项目有一个常驻的 Acky：从 GitHub、定时任务进来的每一条 Trigger 都先到它那里，它只做分拣，接单、挂到已有的 Ticket、停止或忽略；真正干活的是派到你自己机器上的 Worker（Claude Code、Codex）。你只在要拍板和验收的时候出现。
+人不用再进一个个 agent 会话里推进任务。每个项目有一个常驻的 Arcky：从 GitHub、定时任务进来的每一条 Trigger 都先到它那里，它只做分拣，接单、挂到已有的 Ticket、停止或忽略；真正干活的是派到你自己机器上的 Worker（Claude Code、Codex）。你只在要拍板和验收的时候出现。
 
 这个仓库只放说明和安装包。
 
 ## 它做什么
 
-- **一个项目一个 Acky**：按你写下的原话和 Policy 决定接不接，Router 分拣时只分拣，不读代码、不定方案。
+- **一个项目一个 Arcky**：按你写下的原话和 Policy 决定接不接，Router 分拣时只分拣，不读代码、不定方案。
 - **Worker 在你的机器上跑**：每张 Ticket 一个独立的工作目录；Worker 自己确认需求、写验收标准、交证据，交付后由另一个 Worker 复核；Claude 只跑自己发起的 Ticket。
 - **人只看要拍板的事**：首页和项目页集中显示等你回答、等你验收的事，可以直接在卡片上回答；需要时才进会话插话或接管。
 - **多台机器**：笔记本、办公室的机器都能接活，离线时排队，连上再派。
@@ -18,25 +18,25 @@
 
 - macOS 12 或更高，Apple 芯片（不支持 Intel）。
 - 干活的机器上装好并登录 Claude Code（`claude`）或 Codex（`codex`）。
-- 用 Google 账号登录云端；Acky 自己的模型服务由部署统一提供。
+- 用 Google 账号登录云端；Arcky 自己的模型服务由部署统一提供。
 
 ## 安装
 
 ### 一行命令（推荐）
 
-退出已打开的 acky，在「终端」粘贴：
+退出已打开的 arcky，在「终端」粘贴：
 
 ```sh
 curl -fsSL https://github.com/myaier/acky/releases/latest/download/install.sh | bash
 ```
 
-acky 只支持 Apple 芯片的 Mac。脚本会下载最新的完整 ZIP，核对 SHA-256 后安装到 `/Applications/acky.app`，替换旧副本、清除该应用的 quarantine 标记并打开。应用程序目录需要管理员权限时会提示输入密码。校验失败不会替换旧应用，安装失败会恢复旧副本。发布的脚本锁定同一个版本的 ZIP 与校验文件。
+arcky 只支持 Apple 芯片的 Mac。脚本会下载最新的完整 ZIP，核对 SHA-256 后安装到 `/Applications/acky.app`，替换旧副本、清除该应用的 quarantine 标记并打开。应用程序目录需要管理员权限时会提示输入密码。校验失败不会替换旧应用，安装失败会恢复旧副本。发布的脚本锁定同一个版本的 ZIP 与校验文件。
 
 每个 release 都提供固定名称的 [Apple Silicon ZIP](https://github.com/myaier/acky/releases/latest/download/acky-mac-arm64.zip)，供首次安装使用。
 
 ### DMG 安装
 
-在 [Releases](https://github.com/myaier/acky/releases) 找到提供 DMG 的版本：用 `acky-<版本>-arm64.dmg`。打开后把 acky 拖进「应用程序」，再打开 acky。
+在 [Releases](https://github.com/myaier/acky/releases) 找到提供 DMG 的版本：用 `acky-<版本>-arm64.dmg`。打开后把 acky.app 拖进「应用程序」，再打开 arcky。
 
 目前尚未取得 Apple Developer ID 签名与公证。若 macOS 显示「Apple 无法验证」，关闭提示，前往「系统设置 → 隐私与安全性」，找到 acky，点「仍要打开」并确认。参见 [Apple 官方说明](https://support.apple.com/zh-cn/102445)。不依赖右键「打开」绕过。
 
@@ -62,4 +62,4 @@ DMG 和固定名称 ZIP 只在首次安装时使用，之后自动小包更新�
 
 ## 卸载
 
-退出 acky，删掉「应用程序」里的 acky.app。要连数据一起删，再删 `~/Library/Application Support/acky`；这不会删除云端数据，也不会替你吊销其他设备。
+退出 arcky，删掉「应用程序」里的 acky.app。要连数据一起删，再删 `~/Library/Application Support/acky`；这不会删除云端数据，也不会替你吊销其他设备。
