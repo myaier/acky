@@ -3,7 +3,7 @@
 set -euo pipefail
 main() {
   local cdn_origin='https://cdn.acky.dev'
-  local release_base='https://github.com/myaier/acky/releases/download/v0.5.2654'
+  local release_base='https://github.com/myaier/acky/releases/download/v0.5.2655'
   local machine archive
   # Bash 5 unwinds function locals before EXIT after errexit; rollback state must outlive main.
   temporary=''; destination=''; stage=''; staged=''; backup=''; backupApp=''; swapper=''; app=''; installed=0; replacement=0; restored=0
@@ -73,7 +73,7 @@ main() {
   "${privilege[@]}" chmod 755 "${swapper}"
   # Never replace a running app. The one-line installer is also safe to run again after quitting acky.
   if pgrep -f "^${app}/Contents/MacOS/acky([[:space:]]|$)" >/dev/null; then
-    echo '请先退出 acky，再重新执行安装命令。原应用未更改。' >&2; exit 1
+    echo '请先退出 arcky，再重新执行安装命令。原应用未更改。' >&2; exit 1
   fi
   backup=$("${privilege[@]}" mktemp -d "${destination}/.acky-backup.XXXXXX")
   backupApp="${backup}.app"
@@ -89,7 +89,7 @@ main() {
   installed=1
   "${privilege[@]}" rm -rf "${backup}" "${backupApp}"
   backup=''; backupApp=''
-  echo 'acky 已安装并打开。后续可直接在应用内更新。'
+  echo 'arcky 已安装并打开。后续可直接在应用内更新。'
   exit 0
 }
 main "$@"
