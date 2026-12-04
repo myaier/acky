@@ -2,8 +2,8 @@
 # First installation only. Published copies pin this URL to one immutable release.
 set -euo pipefail
 main() {
-  local cdn_origin='https://cdn.acky.dev'
-  local release_base='https://github.com/myaier/acky/releases/download/v0.5.2721'
+  local cdn_origin='https://cdn.arcky.com'
+  local release_base='https://github.com/myaier/acky/releases/download/v0.5.2723'
   local machine archive
   # Bash 5 unwinds function locals before EXIT after errexit; rollback state must outlive main.
   temporary=''; destination=''; stage=''; staged=''; backup=''; backupApp=''; swapper=''; app=''; installed=0; replacement=0; restored=0
